@@ -4,7 +4,7 @@ The short introduction is in the [README](../README.md). This guide has the deta
 
 An interactive tutorial platform that runs on your own computer. On the left you read the lesson. On the right you work in a real **VS Code in the browser** with a real project, a live preview, a database viewer and a Swagger page. You build a **Task Manager** (tasks, groups, sorting, history) with React, Express and MySQL, step by step.
 
-> Status: **all four modules are written.** `build` is Part 0 (meet the app), Stories 1 to 7, four checkpoints and a wrap-up (56 steps, about 6 hours). `style` restyles the page with Tailwind CSS 4 (24 steps, about 3 hours). `api` is API automation with Robot Framework in its own container (28 steps, about 3 hours). All are in English with Thai explanations, with two optional exercises per checkpoint. `unit` is unit testing with Vitest and Testing Library: the learner writes only tests for a clean piece of the app (20 steps, about 3 hours). See [COURSE_OUTLINE.md](../COURSE_OUTLINE.md).
+> Status: **all four modules are written.** `build` is Part 0 (meet the app), Stories 1 to 7, four checkpoints and a wrap-up (56 steps, about 6 hours). `style` restyles the page with Tailwind CSS 4 (24 steps, about 3 hours). `api` is API automation with Robot Framework in its own container (28 steps, about 3 hours). All are in English with Thai explanations, with two optional exercises per checkpoint. `unit` is unit testing with Vitest and Testing Library: the learner writes only tests for a clean piece of the app (16 steps, about 3 hours). See [COURSE_OUTLINE.md](../COURSE_OUTLINE.md).
 
 ## What you need
 
@@ -59,11 +59,11 @@ These work on every system. Only Docker is needed: there is nothing else to inst
 | Stop (keep everything) | `docker compose down` |
 | See the logs (an error in your API shows here) | `docker compose logs --tail 50 ws-main` |
 | Restart the editor container's processes | `docker compose restart ws-main` |
-| Create the Robot container without starting it | `docker compose --profile robot up --no-start ws-robot` |
-| Start / stop the Robot container (module `api`) | `docker compose start ws-robot` / `docker compose stop ws-robot` |
+| Create and start the Robot container (module `api`) | `docker compose --profile robot up -d ws-robot` |
+| Stop / start the Robot container again | `docker compose stop ws-robot` / `docker compose start ws-robot` |
 | **Erase everything and start over** (files, data, progress of your code) | `docker compose --profile robot down -v` then `docker compose up -d --build` |
 
-The Robot container is created but **not started** by default, so it costs nothing until you reach module `api`. In Docker Desktop you can also press Start on `ws-robot`.
+The Robot container is **not created** by a plain `docker compose up`, so it costs nothing until you reach module `api`; create and start it with the command above. In Docker Desktop you can press Start on `ws-robot` after it exists.
 
 ### Updating to a newer version of the course
 
